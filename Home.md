@@ -12,4 +12,4 @@ Welcom to project!!
              ramali Swamy temple kabber 
              Pete Hospet-583201
 
-![Car manufacturing](https://images.app.goo.gl/MjBHtbQ47qR6ALxM8)
+
