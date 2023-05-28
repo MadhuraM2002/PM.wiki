@@ -1,211 +1,219 @@
 #include<stdio.h>
 
-#include<stdlib.h>
+#include<string.h>
 
 #include<time.h>
 
+#define size 10000
 
-void bubble_sort(int n,int a[20])
+
+void bubblesort(int a[size],int n)
 
 {
 
-    int i,j,temp;
+  int i,j,temp;
 
-    for(i=0;i<n-1;i++)
+  for(i=0;i<n-1;i++)
+
+  {
+
+  for(j=01;j<n-i-1;j++)
+
+  {
+
+   if(a[j]>a[j+1])
+
+   {
+
+
+     temp=a[j];
+
+     a[j]=a[j+1];
+
+     a[j+1]=temp;
+
+   }
+
+  }
+
+  }
+
+  printf("After sorting by bubble sort\n");
+
+  for(i=0;i<n;i++)
+
+    printf("%d ",a[i]);
+
+    printf("\n");
+
+}
+
+void selectionsort(int a[size], int n)
+
+{
+
+    int indexofmin, temp, j;
+
+    for (int i = 0; i < n - 1; i++)
 
     {
 
-        for(j=0;j<n-i-1;j++)
+        indexofmin = i;
+
+        for (j = i + 1; j < n; j++)
 
         {
 
-            if(a[j+1]<a[j])
-\
+            if (a[j] < a[indexofmin])
+
             {
 
-                temp=a[j];
-
-                a[j]=a[j+1];
-
-
-                a[j+1]=temp;
-
+                indexofmin = j;
             }
 
         }
 
+        temp = a[i];
+
+        a[i] = a[indexofmin];
+
+        a[indexofmin] = temp;
+
     }
+     printf("After sorting by selection sort\n");
 
-    printf("Sorted array : ");
+  for(int i=0;i<n;i++)
 
-    for(i=0;i<n;i++)
+    printf("%d ",a[i]);
 
-        printf("%d ",a[i]);
-
-
-
+    printf("\n");
 
 }
 
-
-void insertion_sort(int n,int a[20])
+void insertionsort(int a[size],int n)
 
 {
 
-    int i,j,temp;
+    int key,i,j;
 
     for(i=1;i<n;i++)
 
     {
+       j=i-1;
 
-        temp=a[i];
+       key=a[i];
 
-        for(j=i-1;j>=0 && a[j]>temp;j--)
+       while(j>=0 && a[j]>key )
 
-            a[j+1]=a[j];
+       {
 
-        a[j+1]=temp;
+           a[j+1]=a[j];
+
+           j--;
+
+       }
+
+       a[j+1]=key;
 
     }
 
-    printf("Sorted array : ");
+     printf("After sorting by insertion sort\n");
 
-    for(i=0;i<n;i++)
+  for(i=0;i<n;i++)
 
-        printf("%d ",a[i]);
+    printf("%d ",a[i]);
 
-
-}
-
-
-void selection_sort(int n,int a[20])
-
-{
-
-    int i,j,temp;
-
-    for(i=0;i<n-1;i++)
-
-    {
-
-        int min=i;
-
-        for(j=i+1;j<n;j++)
-
-        {
-
-            if(a[j]<a[min])
-
-                min=j;
-
-        }
-
-        if(min!=i)
-
-        {
-
-            temp=a[i];
-
-            a[i]=a[min];
-
-            a[min]=temp;
-
-        }
-    }
-
-    printf("Sorted array : ");
-
-    for(i=0;i<n;i++)
-
-        printf("%d ",a[i]);
+    printf("\n");
 
 }
-
 
 int main()
 
 {
 
-    clock_t start, end;
+    int n,rnum;
 
-    int n,a[20],ch;
+    FILE *fp,*fp1,*fp3;
 
-     float time;
+    float duration[4];
 
-    printf("\nEnter the number of elements in an array :");
+    int a[size],x;
+
+    clock_t start,end;
+
+    int first,last;
+
+    printf("Enter the interval\n");
+
+    scanf("%d%d",&first,&last);
+
+    printf("Enter number of random numbers to be generated\n ");
 
     scanf("%d",&n);
 
-    printf("\nEnter the elements in an array : ");
+    fp=fopen("input.txt","w");
+
+    fp1=fopen("output.txt","w");
+
+    fp3=fopen("log.txt","w");
+
+    //read_array(a,n);
 
     for(int i=0;i<n;i++)
 
-       {
-           a[i] = rand()%n;
+    {
 
-           printf("%d ",a[i]);
+        a[i]=(rand()%(last+1-first)+first);
 
-       }
+        fprintf(fp,"%d ",a[i]);
 
-    while(1)
+    }
 
-   {
-       printf("\nMENU");
+    start=clock();
 
-       printf("\n1.Bubble sort");
+    bubblesort(a,n);
 
-       printf("\n2.Insertion sort");
+    for(int i=0;i<n;i++)
 
-       printf("\n3.Selection sort");
+    {
 
-       printf("\nEnter your choice : ");
+        fprintf(fp1,"%d ",a[i]);
 
-       scanf("%d",&ch);
 
-       switch(ch)
+    }
 
-       {
-           case 1:
+    end=clock();
 
-                start = clock();
+    duration[0]=(float)(end-start);
 
-                bubble_sort(n,a);
+    printf("\n Duration is for bubble sort %f\n",duration[0]);
 
-                end = clock();
+    start=clock();
 
-           break;
+    selectionsort(a,n);
 
-           case 2:
+     end=clock();
 
-              start = clock();
+     duration[1]=(float)(end-start);
 
-               insertion_sort(n,a);
+     printf("\n Duration is for selection sort %f\n",duration[1]);
 
-               end = clock();
+     start=clock();
 
-           break;
+     insertionsort(a,n);
 
-           case 3:
+     end=clock();
 
-              start = clock();
+     duration[2]=(float)(end-start);
 
-               selection_sort(n,a);
+     printf("\n Duration is for insertion sort %f\n",duration[2]);
 
-               end = clock();
+     fprintf(fp3,"\n Duration is  bubble sort %f\n",duration[0]);
 
-           break;
+      fprintf(fp3,"\n Duration is  selection sort is  %f\n",duration[1]);
 
-           default:exit(0);
-
-           break;
-
-       }
-
-       time = ((float)(end - start))/CLOCKS_PER_SEC;
-
-       printf("\nExecution time = %f \n",time);
-
-   }
+       fprintf(fp3,"\n Duration is  insertion sort is %f\n",duration[2]);
 
     return 0;
+
 }
