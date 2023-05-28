@@ -1,4 +1,4 @@
-# Engineering exploration
+
 ## Course project data
 
 Student information
