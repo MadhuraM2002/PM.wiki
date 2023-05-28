@@ -1,4 +1,0 @@
-|SI no|Student name|Student USN|
-|01|Rakshita patgar|01fe21bec233|
-|02|Madhushree hegade|01fe21bec040|
-|03|Rakshita waali|01fe21bec238|
