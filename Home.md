@@ -1,9 +1,9 @@
 
-## Course project data
+## Data structure algorithm
 
 Student information
 
-Welcom to project!!
+Welcome!!
 * Name      :Madhura M
 * Roll no   :449
 * USN       :01FE21BEC229
